@@ -1,6 +1,33 @@
 # Five Transcript
 
-Aplicativo Windows instalável para transcrever áudio e vídeo localmente, usando `faster-whisper` e FFmpeg. A interface permite selecionar o arquivo, transcrever, copiar o resultado e salvar em TXT.
+Aplicativo Windows para transcrição local de áudio e vídeo em texto, desenvolvido em Python com `faster-whisper` e FFmpeg. O objetivo é permitir a transcrição sem enviar os arquivos de mídia para um serviço externo.
+
+## Visão geral
+
+- Seleção de arquivos de áudio e vídeo em uma interface desktop.
+- Transcrição com modelo multilíngue Whisper, com execução local após a instalação.
+- Cópia da transcrição e exportação em TXT.
+- Distribuição como instalador Windows e verificação opcional de disponibilidade de novas versões.
+
+## Tecnologias
+
+| Componente | Tecnologia |
+| --- | --- |
+| Aplicação desktop | Python |
+| Reconhecimento de fala | faster-whisper |
+| Processamento de mídia | FFmpeg |
+| Empacotamento | PyInstaller |
+| Instalador | Inno Setup |
+
+## Arquitetura
+
+`Arquivo de mídia → FFmpeg → faster-whisper → interface desktop → TXT`
+
+O processamento é local. A verificação de atualizações consulta o GitHub Releases quando há conectividade; mídias e transcrições são processadas no computador.
+
+## Escopo e limitações
+
+O tempo de transcrição depende do hardware, tamanho do arquivo e modelo utilizado. O modelo multilíngue medium precisa estar disponível no ambiente para uso offline. O projeto não substitui a revisão humana do texto, especialmente em áudios com ruído, falas simultâneas ou vocabulário especializado.
 
 ## Requisitos para gerar a entrega
 
